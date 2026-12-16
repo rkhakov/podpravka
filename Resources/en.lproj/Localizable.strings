@@ -1,0 +1,161 @@
+/* English translations. Keys are the Russian strings in the code; run scripts/check-localization.sh after changing either. */
+
+/* Menus */
+"Напечатать…" = "Print…";
+"Вставить из файла…" = "Paste from File…";
+"Снять выделение" = "Deselect";
+"Увеличить" = "Zoom In";
+"Уменьшить" = "Zoom Out";
+"Реальный размер" = "Actual Size";
+"По размеру окна" = "Zoom to Fit";
+"Пиксельная сетка" = "Pixel Grid";
+"Изображение" = "Image";
+"Обрезать по выделению" = "Crop to Selection";
+"Повернуть влево" = "Rotate Left";
+"Повернуть вправо" = "Rotate Right";
+"Отразить по горизонтали" = "Flip Horizontal";
+"Отразить по вертикали" = "Flip Vertical";
+"Размер изображения…" = "Image Size…";
+"Размер холста…" = "Canvas Size…";
+"Удалить фон" = "Remove Background";
+"Слой" = "Layer";
+"Новый слой" = "New Layer";
+"Дублировать слой" = "Duplicate Layer";
+"Удалить слой" = "Delete Layer";
+"Объединить с нижним" = "Merge Down";
+"Свести слои" = "Flatten Layers";
+"Новый из буфера обмена" = "New from Clipboard";
+
+/* Toolbar */
+"Повернуть влево — выделение или всё изображение" = "Rotate the selection or the whole image left";
+"Повернуть вправо — выделение или всё изображение" = "Rotate the selection or the whole image right";
+"По горизонтали" = "Horizontal";
+"По вертикали" = "Vertical";
+"Отразить" = "Flip";
+"Обрезать" = "Crop";
+"Размер" = "Size";
+"Размер изображения и холста" = "Image and canvas size";
+"Удалить фон с активного слоя" = "Remove the background from the active layer";
+"Инспектор" = "Inspector";
+"Показать или скрыть инспектор" = "Show or hide the inspector";
+"Не получилось" = "Something Went Wrong";
+
+/* Tool palette and HUD */
+"Дополнительный цвет" = "Secondary Color";
+"Основной цвет" = "Primary Color";
+"Основной и дополнительный цвета. X — поменять местами" = "Primary and secondary colors. Press X to swap.";
+"Уменьшить (⌘−)" = "Zoom Out (⌘−)";
+"Увеличить (⌘+)" = "Zoom In (⌘+)";
+"Другой цвет…" = "Other Color…";
+
+/* Welcome card */
+"Вставьте или откройте картинку" = "Paste or Open an Image";
+"Скопируйте изображение и нажмите ⌘V, перетащите файл сюда — или просто начните рисовать." = "Copy an image and press ⌘V, drag a file here, or just start drawing.";
+"Вставить" = "Paste";
+"Открыть…" = "Open…";
+
+/* Tools */
+"Выделение" = "Selection";
+"Карандаш" = "Pencil";
+"Кисть" = "Brush";
+"Маркер" = "Highlighter";
+"Распылитель" = "Spray";
+"Ластик" = "Eraser";
+"Заливка" = "Fill";
+"Пипетка" = "Eyedropper";
+"Фигуры" = "Shapes";
+"Текст" = "Text";
+
+/* Shapes */
+"Линия" = "Line";
+"Стрелка" = "Arrow";
+"Прямоугольник" = "Rectangle";
+"Скруглённый прямоугольник" = "Rounded Rectangle";
+"Эллипс" = "Ellipse";
+"Треугольник" = "Triangle";
+"Прямоугольный треугольник" = "Right Triangle";
+"Ромб" = "Diamond";
+"Пятиугольник" = "Pentagon";
+"Шестиугольник" = "Hexagon";
+"Звезда" = "Star";
+"Сердце" = "Heart";
+"Выноска" = "Speech Bubble";
+"Прямоугольное" = "Rectangle";
+"Произвольное" = "Freeform";
+"Контур" = "Outline";
+"Оба" = "Both";
+
+/* Inspector */
+"Основной" = "Primary";
+"Дополнительный" = "Secondary";
+"Поменять местами (X)" = "Swap (X)";
+"Цвет" = "Color";
+"Непрозрачность" = "Opacity";
+"Слои" = "Layers";
+"Тяните за точки по краям, чтобы изменить размер (с ⇧ — пропорционально). Тяните внутри, чтобы переместить." = "Drag the handles to resize (hold ⇧ to keep proportions). Drag inside to move.";
+"Стиль" = "Style";
+"«Оба» — контур основным цветом, заливка дополнительным" = "“Both” outlines with the primary color and fills with the secondary";
+"Допуск" = "Tolerance";
+"Щелчок берёт основной цвет, правый щелчок — дополнительный." = "Click to pick the primary color, right-click to pick the secondary.";
+"Шрифт" = "Font";
+"Системный" = "System";
+"Жирный" = "Bold";
+"Курсив" = "Italic";
+"Подчёркнутый" = "Underline";
+"Толщина" = "Size";
+"Поднять слой" = "Move Layer Up";
+"Опустить слой" = "Move Layer Down";
+"Показать слой" = "Show Layer";
+"Скрыть слой" = "Hide Layer";
+
+/* Resize sheet */
+"Холст" = "Canvas";
+"Картинка растянется или сожмётся до нового размера." = "The picture is stretched or shrunk to the new size.";
+"Картинка останется прежней: холст обрежется или получит пустые поля." = "The picture stays the same: the canvas is cropped or gets empty margins.";
+"Ширина:" = "Width:";
+"Высота:" = "Height:";
+"пикс." = "pixels";
+"Сохранять пропорции" = "Keep proportions";
+"Привязка" = "Anchor";
+"Отменить" = "Cancel";
+"Изменить" = "Resize";
+"Сверху слева" = "Top Left";
+"Сверху по центру" = "Top Center";
+"Сверху справа" = "Top Right";
+"По центру слева" = "Center Left";
+"По центру" = "Center";
+"По центру справа" = "Center Right";
+"Снизу слева" = "Bottom Left";
+"Снизу по центру" = "Bottom Center";
+"Снизу справа" = "Bottom Right";
+
+/* Layer names */
+"Фон" = "Background";
+"Слой %lld" = "Layer %lld";
+"%@ копия" = "%@ copy";
+
+/* Undo action names (shown as "Undo …") */
+"Переместить" = "Move";
+"Удалить" = "Delete";
+"Фигура" = "Shape";
+"Изменение размера" = "Resize Image";
+"Размер холста" = "Resize Canvas";
+"Порядок слоёв" = "Move Layer";
+"Объединить слои" = "Merge Layers";
+"Удаление фона" = "Remove Background";
+"Поворот влево" = "Rotate Left";
+"Поворот вправо" = "Rotate Right";
+"Отражение по горизонтали" = "Flip Horizontal";
+"Отражение по вертикали" = "Flip Vertical";
+
+/* Open panel and errors */
+"Выберите изображение для вставки" = "Choose an image to paste";
+"Не удалось прочитать изображение «%@»." = "Couldn’t read the image “%@”.";
+"На изображении не нашлось объекта, который можно отделить от фона." = "Couldn’t find a subject to separate from the background.";
+
+/* Settings */
+"Как в системе" = "Auto";
+"Светлая" = "Light";
+"Тёмная" = "Dark";
+"Тема оформления" = "Appearance";
+"«Как в системе» переключается вместе с macOS." = "“Auto” follows the macOS appearance.";

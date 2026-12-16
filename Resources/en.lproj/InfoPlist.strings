@@ -1,0 +1,3 @@
+/* Document type names from Info.plist (CFBundleTypeName). */
+"Изображение" = "Image";
+"Другие изображения" = "Other Images";

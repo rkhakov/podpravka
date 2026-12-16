@@ -1,0 +1,9 @@
+.build/
+build/
+.DS_Store
+
+# Promo working files: screenshots, stills, music, generated pictures and binaries.
+# Only the finished video and the generator sources are kept.
+promo/*
+!promo/podpravka-promo-en.mp4
+!promo/*.swift
