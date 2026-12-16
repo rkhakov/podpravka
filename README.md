@@ -9,13 +9,7 @@
   Paste a picture, fix it, and copy it back out.
 </p>
 
-<p align="center">
-  <a href="promo/podpravka-promo-en.mp4">
-    <img src="docs/promo-poster.jpg" width="720" alt="Play the 30-second Podpravka promo video">
-  </a>
-  <br>
-  <sub>Click the picture to watch the 30-second promo.</sub>
-</p>
+https://github.com/user-attachments/assets/67c879b8-95b9-4354-bd05-01958674b9ae
 
 ## What it is for
 
