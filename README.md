@@ -94,7 +94,7 @@ The script checks the translations, builds a release binary, makes the app icon,
 | `Sources/Podpravka/PodpravkaApp.swift`, `Settings.swift` | Menus and the Settings window |
 | `Resources/en.lproj/` | English translations |
 | `scripts/` | The build script, the icon generator, and the translation check |
-| `promo/` | The promo video and the code that made it |
+| `promo/` | The code that made the promo video |
 
 ## Translations
 
@@ -107,5 +107,14 @@ The video, the music, and the rocket picture in it are all made by code in `prom
 - `make-picture.swift` draws the rocket scene.
 - `make-music.swift` synthesizes the 120 BPM soundtrack.
 - `make-video.swift` animates app screenshots into the final video with Core Graphics and AVFoundation.
+- `winid.swift` prints the window IDs of open Podpravka windows, for `screencapture -l`.
 
-The screenshots and other working files are not in the repository.
+The screenshots, the rendered video, and other working files are not in the repository. Each script's header says how to build and run it.
+
+## Contributing
+
+Bug reports and pull requests are welcome. Before you send a pull request, run `./scripts/build-app.sh`: it fails when a Russian string has no English translation.
+
+## License
+
+Podpravka is released under the [MIT License](LICENSE).

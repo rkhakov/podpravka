@@ -1,5 +1,5 @@
 // Procedural 30 s promo soundtrack for Podpravka. 120 BPM, 4/4, F major, I–V–vi–IV (F–C–Dm–Bb).
-// Build: swiftc -O make-music.swift -o /tmp/make-music && /tmp/make-music [out.wav]
+// Build: swiftc -O make-music.swift -o /tmp/make-music && /tmp/make-music [out.wav]   (default: music.wav)
 import Foundation
 
 let SR = 48000.0
@@ -486,7 +486,7 @@ for i in 0..<N { L[i] *= target; R[i] *= target }
 // MARK: - Write 16-bit WAV
 
 let outPath = CommandLine.arguments.count > 1 ? CommandLine.arguments[1]
-    : "/Users/rkhakov/Developer/podpravka/promo/music.wav"
+    : "music.wav"
 var data = Data()
 func le<T: FixedWidthInteger>(_ v: T) { withUnsafeBytes(of: v.littleEndian) { data.append(contentsOf: $0) } }
 data.append(contentsOf: Array("RIFF".utf8)); le(UInt32(36 + N * 4))

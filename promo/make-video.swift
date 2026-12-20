@@ -1,6 +1,7 @@
 // Podpravka promo renderer.
 // Build: swiftc -O -swift-version 5 make-video.swift -o make-video
 // Run:   ./make-video [render|mux|stills [times…]|probe|all] [ru|en]   (default: all ru)
+//        from promo/, after ./scripts/build-app.sh has made build/icon-1024.png.
 
 import AppKit
 import AVFoundation
@@ -8,7 +9,7 @@ import CoreText
 
 setvbuf(stdout, nil, _IONBF, 0)
 
-let dir = "/Users/rkhakov/Developer/podpravka/promo"
+let dir = FileManager.default.currentDirectoryPath
 let mode = CommandLine.arguments.dropFirst().first ?? "all"
 let lang = CommandLine.arguments.dropFirst(2).first(where: { Double($0) == nil }) ?? "ru"
 let videoURL = URL(fileURLWithPath: dir + "/build-\(lang).mov")
@@ -721,7 +722,7 @@ func stills(_ times: [Double]) async throws {
 
 if mode == "render" || mode == "all" {
     shots = shotNames.map { Mip(dir + "/\(L.shotDir)/\($0).png") }
-    icon = load("/Users/rkhakov/Developer/podpravka/build/icon-1024.png")
+    icon = load(dir + "/../build/icon-1024.png")
     render()
 }
 if mode == "mux" || mode == "all" { try await mux(); try FileManager.default.removeItem(at: videoURL) }
