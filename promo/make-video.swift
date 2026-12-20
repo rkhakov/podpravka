@@ -1,6 +1,7 @@
 // Podpravka promo renderer.
 // Build: swiftc -O -swift-version 5 make-video.swift -o make-video
 // Run:   ./make-video [render|mux|stills [times…]|probe|all] [ru|en]   (default: all ru)
+//        from promo/, after ./scripts/build-app.sh has made build/icon-1024.png.
 
 import AppKit
 import AVFoundation
@@ -8,7 +9,7 @@ import CoreText
 
 setvbuf(stdout, nil, _IONBF, 0)
 
-let dir = "/Users/rkhakov/Developer/podpravka/promo"
+let dir = FileManager.default.currentDirectoryPath
 let mode = CommandLine.arguments.dropFirst().first ?? "all"
 let lang = CommandLine.arguments.dropFirst(2).first(where: { Double($0) == nil }) ?? "ru"
 let videoURL = URL(fileURLWithPath: dir + "/build-\(lang).mov")
@@ -45,7 +46,7 @@ let langs: [String: Lang] = [
             ("Прозрачность и форматы", "PNG, JPEG, HEIC"),
         ],
         montage: "Без лишнего.",
-        punch: ("Как Paint.", "Только красивее."),
+        punch: ("Быстрые правки.", "И красиво."),
         platform: "Для macOS",
         shotDir: "shots",
         layersRect: CGRect(x: 1888, y: 898, width: 478, height: 482),
@@ -65,7 +66,7 @@ let langs: [String: Lang] = [
             ("Transparency & formats", "PNG, JPEG, HEIC"),
         ],
         montage: "Nothing extra.",
-        punch: ("Like Paint.", "Only prettier."),
+        punch: ("Quick edits.", "Done beautifully."),
         platform: "For macOS",
         shotDir: "shots-en",
         layersRect: CGRect(x: 1892, y: 838, width: 474, height: 482),
@@ -721,7 +722,7 @@ func stills(_ times: [Double]) async throws {
 
 if mode == "render" || mode == "all" {
     shots = shotNames.map { Mip(dir + "/\(L.shotDir)/\($0).png") }
-    icon = load("/Users/rkhakov/Developer/podpravka/build/icon-1024.png")
+    icon = load(dir + "/../build/icon-1024.png")
     render()
 }
 if mode == "mux" || mode == "all" { try await mux(); try FileManager.default.removeItem(at: videoURL) }

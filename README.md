@@ -5,7 +5,7 @@
 <h1 align="center">Podpravka</h1>
 
 <p align="center">
-  A small, fast image editor for macOS in the spirit of Microsoft Paint.<br>
+  A small, fast image editor for macOS for quick touch-ups.<br>
   Paste a picture, fix it, and copy it back out.
 </p>
 
@@ -15,7 +15,7 @@ https://github.com/user-attachments/assets/67c879b8-95b9-4354-bd05-01958674b9ae
 
 Most image edits are small. You crop a screenshot, circle a button, add a caption, or cut a product out of its background. Photoshop is too much for that, and Preview stops short of drawing and layers.
 
-Podpravka sits in between. It is a native SwiftUI and AppKit app that opens a document window, takes a picture from the clipboard with ⌘V, and gives you the Paint tool set with a few modern additions: layers, editable shapes, and one-click background removal. The name is Russian for "a quick touch-up".
+Podpravka sits in between. It is a native SwiftUI and AppKit app that opens a document window, takes a picture from the clipboard with ⌘V, and gives you the classic set of drawing tools with a few modern additions: layers, editable shapes, and one-click background removal. The name is Russian for "a quick touch-up".
 
 <p align="center">
   <picture>
@@ -34,7 +34,7 @@ Podpravka sits in between. It is a native SwiftUI and AppKit app that opens a do
 
 **Selection.** Rectangle or freeform. Drag the handles to resize the selected pixels, and hold Shift to keep the proportions. Drag inside to move them.
 
-**Image and canvas.** Crop to the selection, rotate, flip, and change the image size. Change the canvas size in a dialog, or drag the canvas edge the way you do in Paint. The edge snaps to the edge of what you drew and to the original size.
+**Image and canvas.** Crop to the selection, rotate, flip, and change the image size. Change the canvas size in a dialog, or drag the canvas edge. The edge snaps to the edge of what you drew and to the original size.
 
 **Layers.** Add, duplicate, delete, reorder, merge, and flatten layers. Each layer has its own visibility and opacity. Draw each object on its own layer, and resizing it later leaves the picture underneath untouched.
 
@@ -78,7 +78,7 @@ From the repository root, run:
 open build/Podpravka.app
 ```
 
-The script checks the translations, builds a release binary, makes the app icon, and writes `build/Podpravka.app`. The app is signed ad hoc, so it runs on the Mac that built it. To run it on another Mac, sign it with your own Developer ID.
+The script checks the translations, builds a release binary, makes the app icon, and writes `build/Podpravka.app`. The app is signed ad hoc and runs in the App Sandbox, so it runs on the Mac that built it. To run it on another Mac, sign it with your own Developer ID. [docs/app-store.md](docs/app-store.md) describes the Mac App Store build.
 
 ## Project layout
 
@@ -94,7 +94,7 @@ The script checks the translations, builds a release binary, makes the app icon,
 | `Sources/Podpravka/PodpravkaApp.swift`, `Settings.swift` | Menus and the Settings window |
 | `Resources/en.lproj/` | English translations |
 | `scripts/` | The build script, the icon generator, and the translation check |
-| `promo/` | The promo video and the code that made it |
+| `promo/` | The code that made the promo video |
 
 ## Translations
 
@@ -107,5 +107,14 @@ The video, the music, and the rocket picture in it are all made by code in `prom
 - `make-picture.swift` draws the rocket scene.
 - `make-music.swift` synthesizes the 120 BPM soundtrack.
 - `make-video.swift` animates app screenshots into the final video with Core Graphics and AVFoundation.
+- `winid.swift` prints the window IDs of open Podpravka windows, for `screencapture -l`.
 
-The screenshots and other working files are not in the repository.
+The screenshots, the rendered video, and other working files are not in the repository. Each script's header says how to build and run it.
+
+## Contributing
+
+Bug reports and pull requests are welcome. Before you send a pull request, run `./scripts/build-app.sh`: it fails when a Russian string has no English translation.
+
+## License
+
+Podpravka is released under the [MIT License](LICENSE).
