@@ -67,9 +67,23 @@ Tool keys work while the canvas has focus, in any keyboard layout.
 | Finish a shape | Return | | Pixel grid | ⌘' |
 | Nudge a shape | Arrow keys | | Print | ⌘P |
 
+## Install
+
+Podpravka needs macOS 14 or later on a Mac with Apple silicon.
+
+1. Download `Podpravka-<version>.dmg` from the [latest release](https://github.com/rkhakov/podpravka/releases/latest).
+2. Open the disk image and drag Podpravka to Applications.
+3. Open Podpravka. The app is not signed with an Apple Developer ID, so macOS blocks it the first time. Click Done, open System Settings → Privacy & Security, and click Open Anyway next to the message about Podpravka.
+
+Instead of step 3, you can clear the quarantine flag in Terminal:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Podpravka.app
+```
+
 ## Build and run
 
-You need macOS 14 or later to run Podpravka. To build it, you need Swift 6.2 or later from Xcode 26 or the Command Line Tools for Xcode 26. The full Xcode app is not required.
+To build Podpravka, you need Swift 6.2 or later from Xcode 26 or the Command Line Tools for Xcode 26. The full Xcode app is not required.
 
 From the repository root, run:
 
@@ -78,7 +92,9 @@ From the repository root, run:
 open build/Podpravka.app
 ```
 
-The script checks the translations, builds a release binary, makes the app icon, and writes `build/Podpravka.app`. The app is signed ad hoc and runs in the App Sandbox, so it runs on the Mac that built it. To run it on another Mac, sign it with your own Developer ID. [docs/app-store.md](docs/app-store.md) describes the Mac App Store build.
+The script checks the translations, builds a release binary, makes the app icon, and writes `build/Podpravka.app`. The app is signed ad hoc and runs in the App Sandbox. [docs/app-store.md](docs/app-store.md) describes the Mac App Store build.
+
+To release a version, publish a GitHub release whose tag is `v` followed by `CFBundleShortVersionString` from `Resources/Info.plist`, for example `v0.1`. The release workflow builds the app and attaches `Podpravka-<version>.dmg` to the release.
 
 ## Project layout
 
@@ -94,6 +110,7 @@ The script checks the translations, builds a release binary, makes the app icon,
 | `Sources/Podpravka/PodpravkaApp.swift`, `Settings.swift` | Menus and the Settings window |
 | `Resources/en.lproj/` | English translations |
 | `scripts/` | The build script, the icon generator, and the translation check |
+| `.github/workflows/` | The CI build for pull requests and the release build |
 | `promo/` | The code that made the promo video |
 
 ## Translations
@@ -113,7 +130,7 @@ The screenshots, the rendered video, and other working files are not in the repo
 
 ## Contributing
 
-Bug reports and pull requests are welcome. Before you send a pull request, run `./scripts/build-app.sh`: it fails when a Russian string has no English translation.
+Bug reports and pull requests are welcome. Before you send a pull request, run `./scripts/build-app.sh`: it fails when a Russian string has no English translation. CI runs the same script on every pull request.
 
 ## License
 
