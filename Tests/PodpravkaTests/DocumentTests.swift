@@ -121,6 +121,19 @@ func turningASelectionBackLeavesItInPlace(turns: [Orientation]) {
     #expect(isClose(pixels(doc.flattened()), before))
 }
 
+@Test func mergeDownOntoATranslucentLayerKeepsHowTheLayersLook() {
+    let doc = document([[W, W]])
+    doc.setActiveOpacity(0.5)
+    addLayer(doc, [[R, C]])
+    doc.setActiveOpacity(0.5)
+
+    doc.mergeDown()
+
+    #expect(doc.layers.count == 1)
+    // Red at half opacity over white at half opacity, and the white alone.
+    #expect(isClose(pixels(doc.flattened()), [[RGBA(192, 64, 64, 192), RGBA(128, 128, 128, 128)]]))
+}
+
 @Test func mergingAHiddenLayerDownDropsIt() {
     let doc = document([[W, W]])
     addLayer(doc, [[R, R]])

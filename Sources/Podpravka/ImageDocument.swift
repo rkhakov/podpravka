@@ -453,7 +453,12 @@ final class ImageDocument: ReferenceFileDocument {
         edit(String(localized: "Объединить слои")) {
             commitFloating()
             let top = layers[index], below = layers[index - 1]
-            if top.isVisible { below.draw(top.image, in: bounds, alpha: top.opacity) }
+            if top.isVisible {
+                // Move the lower layer's opacity into its pixels, so it doesn't fade the top layer too.
+                below.draw(below.image, in: bounds, alpha: below.opacity, blend: .copy)
+                below.opacity = 1
+                below.draw(top.image, in: bounds, alpha: top.opacity)
+            }
             layers.remove(at: index)
             activeLayerID = below.id
         }
