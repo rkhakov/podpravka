@@ -15,3 +15,4 @@ jobs:
       - uses: actions/checkout@v7
       # Checks the translations, builds the app, and checks the SDK version in the binary.
       - run: ./scripts/build-app.sh
+      - run: swift test

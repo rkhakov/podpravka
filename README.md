@@ -130,7 +130,7 @@ The screenshots, the rendered video, and other working files are not in the repo
 
 ## Contributing
 
-Bug reports and pull requests are welcome. Before you send a pull request, run `./scripts/build-app.sh`: it fails when a Russian string has no English translation. CI runs the same script on every pull request.
+Bug reports and pull requests are welcome. Before you send a pull request, run `./scripts/build-app.sh`, which fails when a Russian string has no English translation, and `swift test`, which runs the unit tests in `Tests/PodpravkaTests`. CI runs both on every pull request.
 
 ## License
 
