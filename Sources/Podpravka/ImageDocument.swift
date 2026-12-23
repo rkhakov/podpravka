@@ -358,9 +358,10 @@ final class ImageDocument: ReferenceFileDocument {
             liftSelection()
             guard case .floating(let floating) = selection else { return }
             let image = floating.rendered.oriented(orientation)
+            // Round the shift, not the position, so that turning back undoes it exactly.
             let rect = CGRect(
-                x: (floating.rect.midX - image.size.width / 2).rounded(),
-                y: (floating.rect.midY - image.size.height / 2).rounded(),
+                x: floating.rect.minX + ((floating.rect.width - image.size.width) / 2).rounded(.towardZero),
+                y: floating.rect.minY + ((floating.rect.height - image.size.height) / 2).rounded(.towardZero),
                 width: image.size.width, height: image.size.height
             )
             edit(orientation.title) { selection = .floating(Floating(image: image, rect: rect, source: floating.source, isModified: true)) }

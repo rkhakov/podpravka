@@ -75,6 +75,22 @@ func orientTurnsTheWholePicture(orientation: Orientation, expected: [[RGBA]]) {
     #expect(pixels(doc.flattened()) == original)
 }
 
+@Test(arguments: [
+    [Orientation.rotateLeft, .rotateRight],
+    [.rotateRight, .rotateLeft],
+    [.rotateLeft, .rotateLeft, .rotateLeft, .rotateLeft],
+])
+func turningASelectionBackLeavesItInPlace(turns: [Orientation]) {
+    let original = (0..<5).map { y in (0..<6).map { x in RGBA(x, y, 0) } }
+    let doc = document(original)
+    let rect = CGRect(x: 1, y: 1, width: 3, height: 2)
+    doc.selection = .area(Region(rect: rect))
+    for turn in turns { doc.orient(turn) }
+    #expect(doc.selection.rect == rect)
+    doc.deselect()
+    #expect(pixels(doc.flattened()) == original)
+}
+
 // MARK: Canvas size
 
 @Test func growingTheCanvasKeepsThePictureAtTheAnchor() {
